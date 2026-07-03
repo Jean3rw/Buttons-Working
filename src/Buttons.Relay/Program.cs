@@ -1,6 +1,6 @@
 using Buttons.Relay.Data;
 using Buttons.Relay.Endpoints;
-using Buttons.Relay.Services;
+using Buttons.Relay.Services.Fcm;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -12,7 +12,7 @@ var connectionString = builder.Configuration.GetConnectionString("Relay")
     ?? "Data Source=relay.db";
 
 builder.Services.AddDbContext<RelayDbContext>(options => options.UseSqlite(connectionString));
-builder.Services.AddSingleton<IPushNotifier, NoOpPushNotifier>();
+builder.Services.AddPushNotifier(builder.Configuration);
 
 var app = builder.Build();
 

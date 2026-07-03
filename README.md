@@ -99,9 +99,19 @@ here can create them on your behalf.
    schema is unchanged either way.)
 3. **Firebase** (push wake-up pings, free Spark plan, no credit card): create
    a project at firebase.google.com, add an Android app with package name
-   `com.buttons.app`, download `google-services.json` into
-   `src/Buttons.App/`, and add the `Plugin.Firebase.CloudMessaging` package.
-   This is M5 below -- not wired up yet.
+   `com.buttons.app`, then:
+   - Project settings -> Service accounts -> Generate new private key. On the
+     relay, set either `Fcm__ServiceAccountJson` (the whole JSON, as a Render
+     secret env var) or `Fcm__ServiceAccountJsonPath` (a mounted file path).
+     `Buttons.Relay.Services.Fcm.FcmPushNotifier` picks this up automatically
+     at startup (`AddPushNotifier` in `Program.cs`) -- no code changes needed,
+     and it falls back to a no-op notifier if unset.
+   - On the app side, add the `Plugin.Firebase.CloudMessaging` package and
+     wire `Buttons.App/Services/Push/FcmService.GetTokenAsync()` to return its
+     current token (it currently returns `null`, which just means the app
+     relies on foreground polling only). `PairingService` already calls
+     `GetTokenAsync()` and registers whatever it returns with the relay at
+     pairing time and every app start, so this is the only piece left.
 
 ## What wasn't verified here
 
@@ -111,8 +121,10 @@ and the Ubuntu-packaged `dotnet-sdk-8.0` (used instead, since that installer
 was reachable) doesn't ship MAUI at all. So:
 
 - **Verified**: `Buttons.Crypto` and `Buttons.Relay` both build and their
-  test suites pass in full (15/15), including a test that proves pairing
-  data survives a simulated process restart.
+  test suites pass in full (18/18), including a test that proves pairing
+  data survives a simulated process restart, and tests that the FCM JWT
+  signing / token caching / push payload all behave correctly against a
+  faked HTTP handler (no real Google calls made).
 - **Not verified**: `Buttons.App` was hand-written to the same conventions as
   a `dotnet new maui` project, but has never actually been compiled. Expect
   to fix small things (a XAML typo, a namespace mismatch, a package version
@@ -128,7 +140,8 @@ was reachable) doesn't ship MAUI at all. So:
 - [x] M1 -- relay server (pairing + messages), tested, persistence-across-restart proven
 - [x] M2 -- crypto library, tested (round-trip, tamper detection, wrong-key rejection)
 - [x] M3/M4 -- MAUI app: pairing UI (QR + scanner + safety code), chat UI, foreground polling
-- [ ] M5 -- FCM wake-up integration (`Services/Push/FcmService.cs` has the extension point; needs a real Firebase project)
+- [x] M5 (relay side) -- `FcmPushNotifier` sends real FCM HTTP v1 wake pings once a service account is configured; tested with a faked HTTP handler (JWT signing, token caching, content-free payload)
+- [ ] M5 (app side) -- `FcmService.GetTokenAsync()` needs `Plugin.Firebase.CloudMessaging` wired in once you have a Firebase project; `PairingService` already calls it and registers tokens with the relay
 - [ ] M6 -- polish: delivery receipts, retry/backoff UI, app lock, rate limiting
 - [ ] M6b -- forward secrecy ratchet (explicitly out of scope for v1)
 

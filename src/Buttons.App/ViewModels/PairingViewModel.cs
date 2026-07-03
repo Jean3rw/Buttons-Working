@@ -14,7 +14,7 @@ public sealed class PairingViewModel : ObservableObject
     {
         _pairingService = pairingService;
         StartPairingCommand = new AsyncRelayCommand(StartPairingAsync);
-        ShowScannerCommand = new AsyncRelayCommand(() => { IsScanning = true; return Task.CompletedTask; });
+        ShowScannerCommand = new AsyncRelayCommand(ShowScannerAsync);
     }
 
     public AsyncRelayCommand StartPairingCommand { get; }
@@ -107,6 +107,23 @@ public sealed class PairingViewModel : ObservableObject
 
             await Task.Delay(TimeSpan.FromSeconds(2), ct);
         }
+    }
+
+    private async Task ShowScannerAsync()
+    {
+        var status = await Permissions.CheckStatusAsync<Permissions.Camera>();
+        if (status != PermissionStatus.Granted)
+        {
+            status = await Permissions.RequestAsync<Permissions.Camera>();
+        }
+
+        if (status != PermissionStatus.Granted)
+        {
+            StatusMessage = "Camera permission is required to scan a pairing code.";
+            return;
+        }
+
+        IsScanning = true;
     }
 
     public async Task OnBarcodeScannedAsync(string payload)
