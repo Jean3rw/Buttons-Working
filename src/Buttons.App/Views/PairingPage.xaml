@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:zxing="clr-namespace:ZXing.Net.Maui.Controls;assembly=ZXing.Net.Maui.Controls"
+             x:Class="Buttons.App.Views.PairingPage"
+             Title="Pair devices">
+
+    <Grid Padding="24" RowSpacing="16" RowDefinitions="Auto,*,Auto">
+
+        <Label Grid.Row="0"
+               Text="{Binding StatusMessage}"
+               FontSize="16"
+               HorizontalTextAlignment="Center" />
+
+        <Grid Grid.Row="1" IsVisible="{Binding IsScanning}">
+            <zxing:CameraBarcodeReaderView x:Name="BarcodeReader"
+                                            BarcodesDetected="OnBarcodesDetected" />
+        </Grid>
+
+        <VerticalStackLayout Grid.Row="1"
+                              IsVisible="{Binding QrImageSource, Converter={StaticResource IsNotNullConverter}}"
+                              Spacing="12"
+                              VerticalOptions="Center">
+            <Image Source="{Binding QrImageSource}" WidthRequest="260" HeightRequest="260" />
+            <Label Text="{Binding PairingCodeText}"
+                   FontSize="22"
+                   FontAttributes="Bold"
+                   HorizontalTextAlignment="Center" />
+        </VerticalStackLayout>
+
+        <VerticalStackLayout Grid.Row="2" Spacing="12">
+            <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" />
+            <Button Text="Create pairing code"
+                    Command="{Binding StartPairingCommand}"
+                    IsEnabled="{Binding IsBusy, Converter={StaticResource InvertedBoolConverter}}" />
+            <Button Text="Scan a pairing code"
+                    Command="{Binding ShowScannerCommand}"
+                    IsVisible="{Binding IsScanning, Converter={StaticResource InvertedBoolConverter}}" />
+        </VerticalStackLayout>
+
+    </Grid>
+</ContentPage>

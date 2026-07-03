@@ -1,0 +1,64 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{3AEF0801-68E0-4E88-998E-9E18AA96C5B5}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Buttons.Shared", "src\Buttons.Shared\Buttons.Shared.csproj", "{3B94F9B2-E5AE-4B55-B4BD-FAA98ED73D17}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Buttons.Relay", "src\Buttons.Relay\Buttons.Relay.csproj", "{78FB2822-DA7C-47AA-8E1F-FBE9CC507B87}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{272A0D77-97DC-4F3F-AB6E-589D4A36A9EB}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Buttons.Crypto.Tests", "tests\Buttons.Crypto.Tests\Buttons.Crypto.Tests.csproj", "{22C76FFD-E7C5-4DC3-97C9-F317BE298089}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Buttons.Relay.Tests", "tests\Buttons.Relay.Tests\Buttons.Relay.Tests.csproj", "{47CDED94-8A6F-428F-AB0F-5F83D9AB32FE}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Buttons.Crypto", "src\Buttons.Crypto\Buttons.Crypto.csproj", "{B6A77247-1F9B-45FC-9A54-66A1CE9517DF}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Buttons.App", "src\Buttons.App\Buttons.App.csproj", "{6A69E2DE-4600-4268-B32E-99ED60E67CCB}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{3B94F9B2-E5AE-4B55-B4BD-FAA98ED73D17}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3B94F9B2-E5AE-4B55-B4BD-FAA98ED73D17}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3B94F9B2-E5AE-4B55-B4BD-FAA98ED73D17}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3B94F9B2-E5AE-4B55-B4BD-FAA98ED73D17}.Release|Any CPU.Build.0 = Release|Any CPU
+		{78FB2822-DA7C-47AA-8E1F-FBE9CC507B87}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{78FB2822-DA7C-47AA-8E1F-FBE9CC507B87}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{78FB2822-DA7C-47AA-8E1F-FBE9CC507B87}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{78FB2822-DA7C-47AA-8E1F-FBE9CC507B87}.Release|Any CPU.Build.0 = Release|Any CPU
+		{22C76FFD-E7C5-4DC3-97C9-F317BE298089}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{22C76FFD-E7C5-4DC3-97C9-F317BE298089}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{22C76FFD-E7C5-4DC3-97C9-F317BE298089}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{22C76FFD-E7C5-4DC3-97C9-F317BE298089}.Release|Any CPU.Build.0 = Release|Any CPU
+		{47CDED94-8A6F-428F-AB0F-5F83D9AB32FE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{47CDED94-8A6F-428F-AB0F-5F83D9AB32FE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{47CDED94-8A6F-428F-AB0F-5F83D9AB32FE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{47CDED94-8A6F-428F-AB0F-5F83D9AB32FE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B6A77247-1F9B-45FC-9A54-66A1CE9517DF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B6A77247-1F9B-45FC-9A54-66A1CE9517DF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B6A77247-1F9B-45FC-9A54-66A1CE9517DF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B6A77247-1F9B-45FC-9A54-66A1CE9517DF}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6A69E2DE-4600-4268-B32E-99ED60E67CCB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6A69E2DE-4600-4268-B32E-99ED60E67CCB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6A69E2DE-4600-4268-B32E-99ED60E67CCB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6A69E2DE-4600-4268-B32E-99ED60E67CCB}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{3B94F9B2-E5AE-4B55-B4BD-FAA98ED73D17} = {3AEF0801-68E0-4E88-998E-9E18AA96C5B5}
+		{78FB2822-DA7C-47AA-8E1F-FBE9CC507B87} = {3AEF0801-68E0-4E88-998E-9E18AA96C5B5}
+		{22C76FFD-E7C5-4DC3-97C9-F317BE298089} = {272A0D77-97DC-4F3F-AB6E-589D4A36A9EB}
+		{47CDED94-8A6F-428F-AB0F-5F83D9AB32FE} = {272A0D77-97DC-4F3F-AB6E-589D4A36A9EB}
+		{B6A77247-1F9B-45FC-9A54-66A1CE9517DF} = {3AEF0801-68E0-4E88-998E-9E18AA96C5B5}
+		{6A69E2DE-4600-4268-B32E-99ED60E67CCB} = {3AEF0801-68E0-4E88-998E-9E18AA96C5B5}
+	EndGlobalSection
+EndGlobal
